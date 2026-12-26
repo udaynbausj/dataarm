@@ -60,9 +60,10 @@ test-serial:
 	swift build --product CalmQLPackageTests $(TESTFLAGS)
 	swift test --skip-build --no-parallel $(TESTFLAGS)
 
-# Only tests that need no database.
+# Only tests that need no database. One at a time: on a small machine (the GitHub build has 3 cores) running
+# them together makes the pretend servers time out.
 test-unit:
-	CALMQL_SKIP_DB=1 swift test $(TESTFLAGS)
+	CALMQL_SKIP_DB=1 swift test --no-parallel $(TESTFLAGS)
 
 db-up:
 	docker compose -f dev/docker-compose.yml up -d --wait

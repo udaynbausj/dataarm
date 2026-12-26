@@ -13,7 +13,7 @@ You need Swift 6.2 or newer. Apple's Command Line Tools are enough (`xcode-selec
 | `make app` | Build it without opening it |
 | `make db-up` | Start the test MySQL in Docker on `127.0.0.1:33306` (user `root`, password `calmql`) |
 | `make test` | All tests |
-| `make test-unit` | Only the tests that need no database |
+| `make test-unit` | Only the tests that need no database, one at a time. The GitHub build runs these |
 | `make test-serial` | All tests one at a time. Use it when a busy Mac causes timeouts |
 | `make db-reset` | Wipe the test database and fill it again |
 | `make dmg` | Pack a disk image for Apple Silicon and Intel. Needs the certificate from `dev/make-signing-cert.sh` |
