@@ -600,6 +600,16 @@ enum QuerySelfTest {
         let writeLine = tab.output.entries.first { $0.summary.contains("affected") }?.summary ?? ""
         check("output: summaries read like DataGrip's", okLine.contains("row retrieved in") && writeLine.hasPrefix("1 row affected in"),
               "\(okLine) / \(writeLine)")
+        let outputView = tab.outputView, select = outputView.onSelectStatement
+        var clicked: SQLStatement?
+        outputView.onSelectStatement = { clicked = $0 }
+        var link: Any?
+        let logText = outputView.textView.textStorage!
+        logText.enumerateAttribute(.link, in: NSRange(location: 0, length: logText.length)) { value, _, _ in link = value ?? link }
+        let handled = link.map { outputView.textView(outputView.textView, clickedOnLink: $0, at: 0) } ?? false
+        outputView.onSelectStatement = select
+        check("output: clicking a statement selects it", handled && clicked?.text == tab.output.entries.last { $0.statement != nil }?.statement?.text,
+              "\(String(describing: link)) \(clicked?.text ?? "nothing")")
         setText(tab, "SELECT SLEEP(5);")
         tab.run(.current)
         try? await Task.sleep(for: .milliseconds(300))

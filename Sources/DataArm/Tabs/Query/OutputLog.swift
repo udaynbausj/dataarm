@@ -169,6 +169,10 @@ final class OutputView: NSView, NSTextViewDelegate {
         return out
     }
 
+    /// A statement's header links to its entry: `dataarm-output:3`.
+    private static let linkScheme = "dataarm-output"
+    private static func link(to index: Int) -> URL? { URL(string: "\(linkScheme):\(index)") }
+
     private func attributed(_ e: OutputEntry, index: Int) -> NSAttributedString {
         let mono = ConsoleTheme.monoFont(12)
         let out = NSMutableAttributedString()
@@ -177,7 +181,7 @@ final class OutputView: NSView, NSTextViewDelegate {
             switch line.style {
             case .header:
                 attrs[.foregroundColor] = NSColor.labelColor
-                if e.statement != nil { attrs[.link] = URL(string: "dataarm-output:\(index)") }
+                if e.statement != nil { attrs[.link] = Self.link(to: index) }
             case .ok: attrs[.foregroundColor] = NSColor.secondaryLabelColor
             case .error: attrs[.foregroundColor] = NSColor.systemRed
             case .cancelled: attrs[.foregroundColor] = NSColor.secondaryLabelColor
@@ -224,7 +228,7 @@ final class OutputView: NSView, NSTextViewDelegate {
         guard index < log.entries.count, let storage = textView.textStorage else { return }
         var found: NSRange?
         storage.enumerateAttribute(.link, in: NSRange(location: 0, length: storage.length)) { value, range, stop in
-            if let url = value as? URL, url.absoluteString == "dataarm-output:\(index)" { found = range; stop.pointee = true }
+            if let url = value as? URL, url == Self.link(to: index) { found = range; stop.pointee = true }
         }
         if let r = found {
             textView.scrollRangeToVisible(r)
@@ -233,7 +237,8 @@ final class OutputView: NSView, NSTextViewDelegate {
     }
 
     func textView(_ textView: NSTextView, clickedOnLink link: Any, at charIndex: Int) -> Bool {
-        guard let url = link as? URL, url.scheme == "dataarm-output", let i = Int(url.absoluteString.dropFirst(13)),
+        guard let url = link as? URL, url.scheme == Self.linkScheme,
+              let i = Int(url.absoluteString.dropFirst(Self.linkScheme.count + 1)),
               i < log.entries.count, let st = log.entries[i].statement else { return false }
         onSelectStatement?(st)
         return true
