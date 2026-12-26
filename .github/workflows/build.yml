@@ -1,0 +1,23 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Swift version
+        run: swift --version
+      - name: Build the app
+        run: make app
+      # The tests that need MySQL skip themselves; hosted macOS runners have no Docker.
+      - name: Tests that need no database
+        run: make test-unit
