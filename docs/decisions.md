@@ -2,7 +2,7 @@
 
 What was decided and why. To change one, open an issue first, and update this file with the change.
 
-## What CalmQL is
+## What DataArm is
 
 - A small, fast, native macOS MySQL client for people who spend their day in a database.
 - Someone who knows a database IDE should feel at home at once: the usual layout, wording and shortcuts. See
@@ -25,7 +25,7 @@ What was decided and why. To change one, open an issue first, and update this fi
 
 - **A read-only connection has two locks.** Each statement is checked before it is sent (`SQL/StatementCheck`),
   and every connection runs `SET SESSION TRANSACTION READ ONLY`. Either lock alone is not enough.
-- **CalmQL never changes data unless a person asked for that exact action.** A write on a tab connection needs
+- **DataArm never changes data unless a person asked for that exact action.** A write on a tab connection needs
   `askedBy: .person` at the call site. The default refuses before anything is sent. The control connection only
   reads and sends `KILL QUERY <id>`.
 - Reload never runs a write again. Explain Analyze is refused for anything that is not a plain read. Export
@@ -59,7 +59,7 @@ What was decided and why. To change one, open an issue first, and update this fi
 
 - Passwords live in the Keychain, keyed by the profile's `id`. Never on disk, never in a log.
 - **No surprise Keychain popups.** An import reads no password. The profile remembers where the
-  other program keeps it (`importedPassword`); the first connect reads that one item and saves CalmQL's own copy.
+  other program keeps it (`importedPassword`); the first connect reads that one item and saves DataArm's own copy.
   One popup per imported connection, once, is the least macOS allows.
 
 ## Build and release
@@ -69,7 +69,7 @@ What was decided and why. To change one, open an issue first, and update this fi
 - **AppKit first.** Grid is `NSTableView` drawing on one canvas, editor is `NSTextView`, tree is `NSOutlineView`.
   SwiftUI only for forms and small panels. No web views.
 - **One direct dependency:** the MySQL driver, vapor/mysql-nio, pinned to an exact version.
-- **Signing is a self-signed "CalmQL Dev" certificate** in your own login keychain (`dev/make-signing-cert.sh`). It keeps every build the
+- **Signing is a self-signed "DataArm Dev" certificate** in your own login keychain (`dev/make-signing-cert.sh`). It keeps every build the
   same app to the Keychain. `make dmg` stops without it. There is no Apple Developer ID, so the app is not
   notarised: macOS blocks the first open. On macOS 15 or newer the person clicks Open Anyway in System Settings
   under Privacy & Security; on macOS 14 they right-click the app and choose Open.
@@ -81,7 +81,7 @@ What was decided and why. To change one, open an issue first, and update this fi
 
 ## Testing
 
-- `CalmQLCore` has no UI imports and a test for every behaviour.
+- `DataArmCore` has no UI imports and a test for every behaviour.
 - **The app tests itself**, because there is no Xcode UI testing: `--selftest-*` flags drive real windows and
   print pass or fail. Screens are checked by eye from PNGs the app writes (`--screenshot-dir`).
 - Tests touch only the Docker MySQL on port 33306. A MySQL on the usual port 3306 may hold real data.

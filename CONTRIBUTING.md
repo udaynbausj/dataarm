@@ -1,4 +1,4 @@
-# Contributing to CalmQL
+# Contributing to DataArm
 
 Thank you for helping. Small, focused pull requests are the easiest to review. For anything large, or a new dependency,
 open an issue first so we can agree on the shape.
@@ -9,9 +9,9 @@ You need Swift 6.2 or newer. Apple's Command Line Tools are enough (`xcode-selec
 
 | Command | What it does |
 |---|---|
-| `make run` | Build `build/CalmQL.app` and open it |
+| `make run` | Build `build/DataArm.app` and open it |
 | `make app` | Build it without opening it |
-| `make db-up` | Start the test MySQL in Docker on `127.0.0.1:33306` (user `root`, password `calmql`) |
+| `make db-up` | Start the test MySQL in Docker on `127.0.0.1:33306` (user `root`, password `dataarm`) |
 | `make test` | All tests |
 | `make test-unit` | Only the tests that need no database, one at a time. The GitHub build runs these |
 | `make test-serial` | All tests one at a time. Use it when a busy Mac causes timeouts |
@@ -29,7 +29,7 @@ There is no Xcode UI testing here. The app has flags that drive its real windows
 check:
 
 ```sh
-build/CalmQL.app/Contents/MacOS/CalmQL --store-dir "$(mktemp -d)" --selftest-shell
+build/DataArm.app/Contents/MacOS/DataArm --store-dir "$(mktemp -d)" --selftest-shell
 ```
 
 The others are `--selftest-query`, `-table`, `-tools`, `-diagram`, `-modify`, `-services`, `-release`, `-tooltips`, and
@@ -41,17 +41,17 @@ The others are `--selftest-query`, `-table`, `-tools`, `-diagram`, `-modify`, `-
 `--screenshot-dir <folder>` makes the app write PNGs of its own windows and quit. Add `--dark` or `--light`:
 
 ```sh
-build/CalmQL.app/Contents/MacOS/CalmQL --store-dir "$(mktemp -d)" --screenshot-dir shots --dark \
+build/DataArm.app/Contents/MacOS/DataArm --store-dir "$(mktemp -d)" --screenshot-dir shots --dark \
   --open-test-connection --open-query "SELECT * FROM orders" --query-run
 ```
 
-The other flags are in `LaunchOptions` (`Sources/CalmQL/App/AppServices.swift`). Please attach a light and a dark picture
+The other flags are in `LaunchOptions` (`Sources/DataArm/App/AppServices.swift`). Please attach a light and a dark picture
 to a pull request that changes a screen.
 
 ## Map of the code
 
 ```
-Sources/CalmQLCore/       No AppKit or SwiftUI. Everything here has tests.
+Sources/DataArmCore/      No AppKit or SwiftUI. Everything here has tests.
   Model/                  Shared types
   Driver/                 MySQL connections, sessions, cancel, SSH tunnel, transaction tracking
   Schema/                 Reads information_schema; table design, ALTER and DDL scripts
@@ -63,7 +63,7 @@ Sources/CalmQLCore/       No AppKit or SwiftUI. Everything here has tests.
   Diagram/                ER diagram: loading, layout, routing, guessed links
   Metrics/                Process list and metric boards
   Report/, Update/        Report a Problem; the optional update check
-Sources/CalmQL/           The app
+Sources/DataArm/          The app
   App/                    Entry point, menus, launch flags
   Connections/            Home window and connection form
   Workspace/              Main window: header, tree, tabs, status bar, Services panel
@@ -74,7 +74,7 @@ Sources/CalmQL/           The app
   ExportUI/               Export sheet
   Release/                Build info, update notice, Report a Problem window
   Theme/                  Every colour, font and size
-Tests/CalmQLCoreTests/    One folder per CalmQLCore folder
+Tests/DataArmCoreTests/   One folder per DataArmCore folder
 dev/                      Test database, Info.plist, fonts, icon and certificate scripts
 docs/                     Decisions, design language, traps
 ```
@@ -82,11 +82,11 @@ docs/                     Decisions, design language, traps
 | To change | Start in |
 |---|---|
 | The console bar (Run, Stop, Tx, Commit) | `Tabs/Query/QueryBar.swift`, which calls `QueryTab.swift` |
-| Running a statement, manual commit | `Tabs/Query/QueryRun.swift`, `CalmQLCore/Driver/TransactionTracker.swift` |
+| Running a statement, manual commit | `Tabs/Query/QueryRun.swift`, `DataArmCore/Driver/TransactionTracker.swift` |
 | Table data, edits, paste | `Tabs/Table/TableTab.swift`, `TableEngine.swift` |
 | The tree and its menu | `Workspace/SidebarViewController.swift`, `TreeMenu.swift` |
 | Menus and shortcuts | `App/MainMenu.swift` |
-| Opening and closing connections | `CalmQLCore/Driver/Session.swift`, `ServerConnection.swift` |
+| Opening and closing connections | `DataArmCore/Driver/Session.swift`, `ServerConnection.swift` |
 
 ## House rules
 
@@ -97,9 +97,9 @@ docs/                     Decisions, design language, traps
 - AppKit for anything that scrolls a lot or takes typing. SwiftUI is fine for forms and small panels.
 - No storyboards, xibs, asset catalogs or `#Preview`: they need Xcode. Icons are SF Symbols.
 - Colours come from the system or `Theme/`, never a hex value in a view.
-- Errors shown to a person are `CalmQLError`. No driver type leaves `Driver/`.
+- Errors shown to a person are `DataArmError`. No driver type leaves `Driver/`.
 - Quote names and values with the helpers in `SQL/`. Never join user input into SQL by hand.
-- Every behaviour in `CalmQLCore` has a test. A bug fix comes with a check that fails without it.
+- Every behaviour in `DataArmCore` has a test. A bug fix comes with a check that fails without it.
 - Comments say why, not what.
 
 **Safety**

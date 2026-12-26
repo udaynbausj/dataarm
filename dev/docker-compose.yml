@@ -1,24 +1,24 @@
-# Test database for CalmQL. Port 33306 so it never clashes with a local MySQL on 3306.
-name: calmql
+# Test database for DataArm. Port 33306 so it never clashes with a local MySQL on 3306.
+name: dataarm
 
 services:
   mysql:
     image: mysql:8.0
-    container_name: calmql-test-mysql
+    container_name: dataarm-test-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: calmql
+      MYSQL_ROOT_PASSWORD: dataarm
     # The tests run in parallel and open many connections at once; the default cap of 151 is too low.
     command: ["--max-connections=600"]
     ports:
       - "127.0.0.1:33306:3306"
     volumes:
       - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
-      - calmql-mysql-data:/var/lib/mysql
+      - dataarm-mysql-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mysql -uroot -pcalmql -e 'SELECT 1 FROM calmql_shop.seed_done' >/dev/null 2>&1"]
+      test: ["CMD-SHELL", "mysql -uroot -pdataarm -e 'SELECT 1 FROM dataarm_shop.seed_done' >/dev/null 2>&1"]
       interval: 2s
       timeout: 3s
       retries: 60
 
 volumes:
-  calmql-mysql-data:
+  dataarm-mysql-data:

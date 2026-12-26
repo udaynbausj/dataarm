@@ -1,17 +1,17 @@
 #!/bin/bash
-# Creates a self-signed code-signing certificate called "CalmQL Dev" in your login keychain.
+# Creates a self-signed code-signing certificate called "DataArm Dev" in your login keychain.
 #
-# Why: without a fixed certificate every build of CalmQL looks like a different app to macOS,
-# so the Keychain asks again for every password CalmQL saved. With it, a new build is the same app
+# Why: without a fixed certificate every build of DataArm looks like a different app to macOS,
+# so the Keychain asks again for every password DataArm saved. With it, a new build is the same app
 # and the Keychain does not ask.
 #
 # Run it yourself, once:   bash dev/make-signing-cert.sh
 # Every DMG you share must be built on the Mac that has this certificate. If the certificate is lost,
 # people are asked once more for each saved password after the next update.
-# It only affects this Mac. To undo: delete "CalmQL Dev" in Keychain Access.
+# It only affects this Mac. To undo: delete "DataArm Dev" in Keychain Access.
 set -euo pipefail
 
-NAME="CalmQL Dev"
+NAME="DataArm Dev"
 if security find-identity -p codesigning | grep -q "\"$NAME\""; then
     echo "\"$NAME\" already exists. Nothing to do."
     exit 0

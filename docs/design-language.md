@@ -1,6 +1,6 @@
 # Design language
 
-How CalmQL looks, reads and behaves. The values live in `Sources/CalmQL/Theme/`; this file says what they are for
+How DataArm looks, reads and behaves. The values live in `Sources/DataArm/Theme/`; this file says what they are for
 and the rules behind them. Where this file and the Theme code disagree, the code is right: fix this file.
 
 ## The bar
@@ -9,7 +9,7 @@ and the rules behind them. Where this file and the Theme code disagree, the code
 follow what those tools have in common, DataGrip most of all.
 
 - Use SF Symbols. Never another product's icons, logos or artwork.
-- What CalmQL adds, such as the production marks, follows the rules below so it sits quietly in the same look.
+- What DataArm adds, such as the production marks, follows the rules below so it sits quietly in the same look.
 
 ## Rules
 
@@ -36,7 +36,7 @@ Each came from feedback on a real screen. Treat each as app-wide.
 - Plain, short words in every label, message and tooltip. Sentence case. No jargon.
 - "Console", "Database Explorer", "Services", "Submit", "Modify Table": the words people already know.
 - Every icon-only control has a tooltip in words (`--selftest-tooltips` checks this).
-- Errors shown to a person are `CalmQLError` text. A server error reads `<message> (error <code>)`.
+- Errors shown to a person are `DataArmError` text. A server error reads `<message> (error <code>)`.
 
 ## Layout: islands
 

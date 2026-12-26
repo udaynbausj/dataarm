@@ -1,6 +1,6 @@
 # Third-party notices
 
-CalmQL's own code is under the [MIT licence](LICENSE). It uses the work below, which keeps its own licence.
+DataArm's own code is under the [MIT licence](LICENSE). It uses the work below, which keeps its own licence.
 
 ## In this repository
 

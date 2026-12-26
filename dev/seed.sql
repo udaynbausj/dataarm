@@ -1,4 +1,4 @@
--- Seed data for CalmQL's test database. Loaded once when the container is first created.
+-- Seed data for DataArm's test database. Loaded once when the container is first created.
 -- `make db-reset` reloads it.
 
 -- Without this the mysql client in the container loads the file as latin1 and
@@ -6,9 +6,9 @@
 SET NAMES utf8mb4;
 SET SESSION cte_max_recursion_depth = 1000000;
 
-CREATE DATABASE calmql_shop CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-CREATE DATABASE calmql_empty;
-USE calmql_shop;
+CREATE DATABASE dataarm_shop CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE dataarm_empty;
+USE dataarm_shop;
 
 CREATE TABLE customers (
     id         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -127,9 +127,9 @@ BEGIN
 END //
 DELIMITER ;
 
--- A second login with no rights on calmql_shop writes, for read-only and auth tests.
-CREATE USER 'calmql_ro'@'%' IDENTIFIED BY 'calmql_ro_pw';
-GRANT SELECT ON calmql_shop.* TO 'calmql_ro'@'%';
+-- A second login with no rights on dataarm_shop writes, for read-only and auth tests.
+CREATE USER 'dataarm_ro'@'%' IDENTIFIED BY 'dataarm_ro_pw';
+GRANT SELECT ON dataarm_shop.* TO 'dataarm_ro'@'%';
 
 -- Fresh row estimates, so the sidebar's "~5K" style counts are realistic.
 ANALYZE TABLE customers, products, orders, order_tags, audit_log, all_types;

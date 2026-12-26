@@ -1,10 +1,10 @@
-// Draws the CalmQL app icon and writes dev/AppIcon.icns.
+// Draws the DataArm app icon and writes dev/AppIcon.icns.
 //
 //   swift dev/make-icon.swift                 writes dev/AppIcon.icns
 //   swift dev/make-icon.swift --preview DIR   also writes 1024, 128, 32 and 16 px PNGs into DIR
 //
 // The drawing between BEGIN and END is the one source of truth. `make icon` copies that part to
-// Sources/CalmQL/App/IconArt.swift, so the welcome logo and the code-drawn fallback icon use the same
+// Sources/DataArm/App/IconArt.swift, so the welcome logo and the code-drawn fallback icon use the same
 // colours and shapes. Edit it here, never in the copy.
 //
 // Only CoreGraphics and Foundation are used, so it runs with the Command Line Tools alone.
@@ -237,7 +237,7 @@ func writePNG(_ image: CGImage, to url: URL) {
 }
 
 let devDir = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-let work = FileManager.default.temporaryDirectory.appendingPathComponent("CalmQL-\(UUID().uuidString).iconset")
+let work = FileManager.default.temporaryDirectory.appendingPathComponent("DataArm-\(UUID().uuidString).iconset")
 try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
 
 let entries: [(String, Int)] = [

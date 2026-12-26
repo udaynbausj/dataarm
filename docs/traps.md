@@ -9,9 +9,9 @@ leaves. Read the group that matches your task before you start.
 - Cause 1: reading another program's Keychain item always asks, once per item. The import read every password
   up front.
 - Cause 2: a build without a fixed certificate gets a new throwaway signature. To the Keychain that is a new
-  app, so it asks again for every item CalmQL itself saved.
+  app, so it asks again for every item DataArm itself saved.
 - Fix: import reads no password (`Store/ImportedPasswords.swift`); the first connect reads one item and saves
-  CalmQL's own copy. Builds are signed with the fixed "CalmQL Dev" certificate.
+  DataArm's own copy. Builds are signed with the fixed "DataArm Dev" certificate.
 - Rule: looking whether an item exists (`kSecReturnAttributes`) never asks; reading the secret does. Never ship
   a DMG with the throwaway signature. `make dmg` refuses unless `ADHOC=1`.
 
@@ -21,7 +21,7 @@ leaves. Read the group that matches your task before you start.
 
 ## Connections and transactions
 
-**A query returned 0 rows in CalmQL while another client showed thousands.**
+**A query returned 0 rows in DataArm while another client showed thousands.**
 - Cause: a production console starts in Manual commit (`autocommit = 0`). The first SELECT opened a
   REPEATABLE READ transaction, so every later SELECT read the data as it was at that moment.
 - Fix: in Manual mode a plain read with nothing pending is followed by a quiet COMMIT
@@ -54,7 +54,7 @@ leaves. Read the group that matches your task before you start.
 **Quitting with the connection form open crashed the app.**
 - Cause: quit first sends "cancel" to an open sheet. A SwiftUI sheet has no handler for it, and sending it one anyway
   raises an exception.
-- Fix: ask `responds(to:)` first (`CalmQLApplication.cancel`).
+- Fix: ask `responds(to:)` first (`DataArmApplication.cancel`).
 
 **A maximised home window sat in the middle of a black screen.**
 - Cause: an Auto Layout constraint with priority above 510 (the window-resize priority) limits how large the
@@ -86,6 +86,13 @@ dropped in full screen (`--fake-fullscreen` reproduces it).
 and handle a sheet with no tabs.
 
 ## Tests
+
+**Test runs disturbed whoever was using the Mac.** `QuietRun` handles all three causes; show a window with
+`window.present()`, never with `showWindow` or `makeKeyAndOrderFront`.
+- The app was announced to macOS as a normal app before `setActivationPolicy` ran. `LSUIElement` is now set first.
+- `NSWindowController.showWindow` also makes the window key and brings it forward.
+- A sheet pulls its window onto the screen, even one that was never shown. Windows of a quiet run stay behind the wallpaper.
+- Not fixable: macOS draws an open menu on top of everything, so a menu shows until it is captured.
 
 **`swift test` says "no such module Testing".** Swift Testing is not on the default path without Xcode. Use the
 `make` targets; they pass the flags.
@@ -120,4 +127,4 @@ filter is first applied, and a filter with no matches resets. Seed first or use 
 - The build number is the commit count, so commit before building a DMG you will share. A build from a tree
   with changes is marked `-dirty`.
 - Old DMGs with the throwaway signature must not be shared. Check with
-  `codesign -dv --verbose=2 build/CalmQL.app` and look for `Authority=CalmQL Dev`.
+  `codesign -dv --verbose=2 build/DataArm.app` and look for `Authority=DataArm Dev`.

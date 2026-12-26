@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="128" alt="CalmQL icon">
+<img src="docs/images/icon.png" width="128" alt="DataArm icon">
 
-# CalmQL
+# DataArm
 
 **A calm, native MySQL client for the Mac.**<br>
 Opens in a blink, stays out of your way, and is careful with production.
 
-[![build](https://github.com/udaynbausj/calmql/actions/workflows/build.yml/badge.svg)](https://github.com/udaynbausj/calmql/actions/workflows/build.yml)
+[![build](https://github.com/udaynbausj/dataarm/actions/workflows/build.yml/badge.svg)](https://github.com/udaynbausj/dataarm/actions/workflows/build.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)
 ![Swift 6.2+](https://img.shields.io/badge/Swift-6.2%2B-F05138?logo=swift&logoColor=white)
@@ -18,7 +18,7 @@ Opens in a blink, stays out of your way, and is careful with production.
 
 ![A console with a query and its result](docs/images/console-dark.png)
 
-## Why CalmQL
+## Why DataArm
 
 **It is light.** A real Mac app in Swift and AppKit. No Electron, no web views, no Java.
 
@@ -37,7 +37,7 @@ is marked, and starts in manual commit. Nothing writes unless you asked for that
 
 **It shows exactly what the server sent.** Values are never reformatted, rounded or converted to your time zone.
 
-**It keeps to itself.** No account and no telemetry. CalmQL talks to your databases and nothing else. Passwords live
+**It keeps to itself.** No account and no telemetry. DataArm talks to your databases and nothing else. Passwords live
 in the macOS Keychain.
 
 ## Quick start
@@ -46,18 +46,18 @@ To build it you need Swift 6.2 or newer (`swift --version` tells you). It comes 
 `xcode-select --install`. You do not need Xcode. The app itself runs on macOS 14 or newer.
 
 ```sh
-git clone https://github.com/udaynbausj/calmql.git
-cd calmql
+git clone https://github.com/udaynbausj/dataarm.git
+cd dataarm
 make run
 ```
 
-That builds `build/CalmQL.app` and opens it. Drag the app to Applications to keep it.
+That builds `build/DataArm.app` and opens it. Drag the app to Applications to keep it.
 
 Then connect in one of two ways:
 
 - **New Connection**: fill in the host, user and password. Add an SSH tunnel if you need one.
 - **Import…**: bring your connections over from DataGrip or MySQL Workbench. Passwords stay in the Keychain. The first
-  time you open an imported connection, macOS asks once whether CalmQL may read that one password.
+  time you open an imported connection, macOS asks once whether DataArm may read that one password.
 
 <details>
 <summary><b>No database at hand? Try it with sample data</b></summary>
@@ -70,7 +70,7 @@ With Docker running, this starts a small shop database on `127.0.0.1:33306`, wit
 make db-up
 ```
 
-Connect with user `root`, password `calmql` and database `calmql_shop`. The screenshots on this page use it (the home window shows made-up connections).
+Connect with user `root`, password `dataarm` and database `dataarm_shop`. The screenshots on this page use it (the home window shows made-up connections).
 `make db-down` stops it.
 
 </details>
@@ -136,7 +136,7 @@ drawn dashed, so you can confirm or drop them.
 
 ## Safety on production
 
-| When | CalmQL |
+| When | DataArm |
 |---|---|
 | A connection is **read-only** | checks every statement before sending it, **and** tells the server to refuse writes. Two separate locks |
 | A **production** connection can write | marks it with an orange `RW` and starts its consoles in manual commit: changes to rows are not saved until you press Commit. MySQL itself commits `CREATE`, `ALTER` and `DROP` at once |
@@ -164,12 +164,12 @@ what you need.
 
 ```mermaid
 flowchart LR
-    subgraph app["CalmQL (AppKit)"]
+    subgraph app["DataArm (AppKit)"]
         T1["Console tab"]
         T2["Table tab"]
         E["Database Explorer"]
     end
-    subgraph core["CalmQLCore (no UI)"]
+    subgraph core["DataArmCore (no UI)"]
         S["Session<br/>one per connection"]
         Q1["Tab connection"]
         Q2["Tab connection"]
@@ -192,7 +192,7 @@ flowchart LR
   The connections above then go through it.
 - **One direct dependency:** the MySQL driver, [vapor/mysql-nio](https://github.com/vapor/mysql-nio).
 
-`CalmQLCore` has over 700 tests, about 150 of them against a real MySQL in Docker. The app also tests its own windows: see
+`DataArmCore` has over 700 tests, about 150 of them against a real MySQL in Docker. The app also tests its own windows: see
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limits
@@ -200,7 +200,7 @@ flowchart LR
 - **MySQL only.** It is tested against MySQL 8.0. The driver needs 5.7 or newer. MariaDB has not been tried.
 - **No download yet.** You build it yourself, and there is no automatic update.
 - **Both "Required" TLS modes are checked after the login**, "Required and verified" too. If a server says it has no TLS, the driver still sends the login
-  before CalmQL drops the connection. Someone who controls the network could abuse that to learn your password, so use
+  before DataArm drops the connection. Someone who controls the network could abuse that to learn your password, so use
   an SSH tunnel on a network you do not trust.
 - **No `mysql_clear_password` logins**, which some LDAP and PAM setups need.
 - **Stored procedures that return rows** are refused, because the driver does not support them.
@@ -220,5 +220,5 @@ error numbers, never your SQL or data, and it is not sent anywhere.
 [MIT](LICENSE). The driver, Swift packages and fonts keep their own licences: see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-<sub>CalmQL is an independent project. It is not affiliated with or endorsed by Oracle (MySQL, MySQL Workbench) or
-JetBrains (DataGrip). Those names belong to their owners and are used here only to say what CalmQL works with.</sub>
+<sub>DataArm is an independent project. It is not affiliated with or endorsed by Oracle (MySQL, MySQL Workbench) or
+JetBrains (DataGrip). Those names belong to their owners and are used here only to say what DataArm works with.</sub>
